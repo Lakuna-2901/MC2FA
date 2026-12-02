@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ConfigHandler {
-    private String qrCodeURL = "https://www.google.com/chart?chs=128x128&cht=qr&chl=otpauth://totp/%%label%%?secret=%%key%%";
+    private String qrCodeURL = "https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=otpauth://totp/%%label%%?secret=%%key%%";
     private String label = "%%name%%:MC2FA";
     private boolean debug = false;
     private boolean commandsDisabled = true;

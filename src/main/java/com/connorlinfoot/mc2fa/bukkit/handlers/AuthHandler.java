@@ -61,8 +61,11 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
                     try {
                         ImageRenderer renderer = new ImageRenderer(url);
                         view.addRenderer(renderer);
-                        ItemStack mapItem = new ItemStack(Material.MAP, 1, view.getId());
-                        ItemMeta mapMeta = mapItem.getItemMeta();
+                        // Lakuna 1.21.1: map IDs in the item damage value are gone;
+                        // a filled map binds its MapView through MapMeta instead.
+                        ItemStack mapItem = new ItemStack(Material.FILLED_MAP, 1);
+                        org.bukkit.inventory.meta.MapMeta mapMeta = (org.bukkit.inventory.meta.MapMeta) mapItem.getItemMeta();
+                        mapMeta.setMapView(view);
                         mapMeta.setDisplayName(ChatColor.GOLD + "QR Code");
                         mapItem.setItemMeta(mapMeta);
 
@@ -126,7 +129,7 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
             if (no == 10) {
                 no = 0;
             }
-            ItemStack itemStack = new ItemStack(Material.STAINED_GLASS_PANE, no, (short) 13);
+            ItemStack itemStack = new ItemStack(Material.GREEN_STAINED_GLASS_PANE, no); // Lakuna: legacy data 13 = green
             ItemMeta itemMeta = itemStack.getItemMeta();
             itemMeta.setDisplayName(ChatColor.WHITE + "" + no);
             itemStack.setItemMeta(itemMeta);

@@ -33,6 +33,18 @@ public class UpdateHandler {
             this.updateResult = UpdateResult.DISABLED;
     }
 
+    // Lakuna: compare only the numeric release part (e.g. "0.2.0" out of
+    // "0.2.0-lakuna.2"); the original Integer.parseInt on the raw string
+    // threw NumberFormatException for suffixed fork versions.
+    private static int versionNumber(String version) {
+        String release = version.split("-")[0];
+        try {
+            return Integer.parseInt(release.replace(".", ""));
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     public UpdateResult getUpdateResult() {
         return updateResult;
     }
@@ -49,7 +61,7 @@ public class UpdateHandler {
             JSONObject obj = (JSONObject) jsonParser.parse(data);
             if (obj.get("version") != null) {
                 newestVersion = obj.get("version").toString();
-                if (Integer.parseInt(newestVersion.replace(".", "")) > Integer.parseInt(currentVersion.replace(".", ""))) {
+                if (versionNumber(newestVersion) > versionNumber(currentVersion)) {
                     updateResult = UpdateResult.UPDATE_AVAILABLE;
                 } else {
                     updateResult = UpdateResult.NO_UPDATE;

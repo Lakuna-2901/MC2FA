@@ -129,7 +129,7 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
             if (no == 10) {
                 no = 0;
             }
-            ItemStack itemStack = new ItemStack(Material.GREEN_STAINED_GLASS_PANE, no); // Lakuna: legacy data 13 = green
+            ItemStack itemStack = new ItemStack(Material.GREEN_STAINED_GLASS_PANE, 1); // Lakuna: legacy data 13 = green; amount is always 1 (0 made the key slot empty)
             ItemMeta itemMeta = itemStack.getItemMeta();
             itemMeta.setDisplayName(ChatColor.WHITE + "" + no);
             itemStack.setItemMeta(itemMeta);
@@ -227,7 +227,7 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
     }
 
     public boolean isQRCodeItem(ItemStack itemStack) {
-        return itemStack != null && itemStack.getType() == Material.MAP && itemStack.hasItemMeta() && itemStack.getItemMeta().hasDisplayName() && itemStack.getItemMeta().getDisplayName().equals(ChatColor.GOLD + "QR Code");
+        return itemStack != null && itemStack.getType() == Material.FILLED_MAP && itemStack.hasItemMeta() && itemStack.getItemMeta().hasDisplayName() && itemStack.getItemMeta().getDisplayName().equals(ChatColor.GOLD + "QR Code");
     }
 
 }

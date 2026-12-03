@@ -22,3 +22,17 @@ MC2FA is a **free** two-factor authentication plugin for Bukkit, Spigot & Bungee
 ## Requirements
 - Bukkit/Spigot 1.8+
 - Java 8+
+
+---
+
+## Revival port — Paper 1.21.1
+
+This repository is an unofficial revival fork of [ConnorLinfoot/MC2FA](https://github.com/ConnorLinfoot/MC2FA). The original project is no longer maintained for current servers, so it has been ported to **Paper 1.21.1** (Java 21). All credit for the original plugin goes to its original author(s). The original license and copyright notices are preserved unchanged — see `LICENSE` in this repository (license: MIT).
+
+Current port version: **0.2.0-lakuna.2** — see [CHANGELOG.md](CHANGELOG.md) for the port's change history.
+
+What changed in the port:
+- Paper API 1.21.1; Java 21; BungeeCord API resolved from Maven Central.
+- QR code URL moved from the discontinued Google Chart API to the QRServer API.
+- Map item uses FILLED_MAP/MapMeta; the keypad uses GREEN_STAINED_GLASS_PANE.
+- 0.2.0-lakuna.2: FILLED_MAP check and keypad 0-key layout fixed.
